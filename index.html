@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aivora Motion AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080a18;color:#fff;font-family:Arial,sans-serif}
+header{height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #252943;background:#0d1022}
+.logo{font-size:22px;font-weight:bold;color:#fff}
+.logo span{color:#00d9ff}
+nav a{color:#b9bfd5;text-decoration:none;margin-left:20px;font-size:14px}
+.hero{text-align:center;padding:65px 18px 35px}
+.tag{color:#00d9ff;border:1px solid #164e68;border-radius:30px;padding:9px 15px;font-size:12px}
+h1{font-size:clamp(34px,7vw,58px);margin:28px 0 12px}
+h1 span{background:linear-gradient(90deg,#00d9ff,#a36bff);color:transparent;background-clip:text}
+.hero p{color:#a7aec6;line-height:1.7}
+.main{max-width:850px;margin:25px auto;padding:0 16px}
+.panel{background:#12162c;border:1px solid #292e4c;border-radius:20px;padding:23px}
+.label{display:block;font-size:14px;color:#dce4ff;margin:18px 0 10px}
+textarea{width:100%;height:125px;background:#090d20;color:white;border:1px solid #343b5e;border-radius:12px;padding:15px;font-size:15px;resize:vertical;outline:none}
+textarea:focus,input:focus{border-color:#00d9ff}
+.options{display:flex;gap:9px;flex-wrap:wrap}
+.option{background:#1b203b;color:#c9d2ef;border:1px solid #343b5e;border-radius:10px;padding:12px 17px;cursor:pointer}
+.option.active{background:#12334b;border-color:#00d9ff;color:#00d9ff}
+.uploads{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.upload{border:1px dashed #505b83;border-radius:12px;padding:18px;text-align:center;background:#0c1023}
+.upload input{width:100%;font-size:12px;margin-top:12px}
+.upload p{font-size:13px;color:#9da9c8}
+.check{display:flex;gap:10px;align-items:flex-start;color:#b8c1dc;font-size:13px;line-height:1.5;margin-top:16px}
+button.generate{width:100%;padding:17px;margin-top:23px;border:0;border-radius:12px;background:linear-gradient(90deg,#00bfe9,#8054f5);color:white;font-size:17px;font-weight:bold;cursor:pointer}
+#status{display:none;margin-top:18px;padding:15px;background:#0a2030;border-radius:10px;color:#65ddff;line-height:1.6}
+.features{max-width:900px;margin:60px auto;padding:0 16px}
+.features h2{text-align:center}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:25px}
+.card{background:#12162c;border:1px solid #292e4c;padding:20px;border-radius:15px}
+.card h3{font-size:16px}
+.card p{font-size:13px;color:#aab2ca;line-height:1.6}
+footer{text-align:center;padding:35px;color:#737d9d;border-top:1px solid #252943;font-size:13px}
+@media(max-width:600px){nav a{margin-left:8px;font-size:11px}.logo{font-size:18px}.cards{grid-template-columns:1fr}.uploads{grid-template-columns:1fr}.hero{padding-top:50px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">✦ AIVORA <span>MOTION AI</span></div>
+<nav>
+<a href="#create">Create</a>
+<a href="#features">Features</a>
+</nav>
+</header>
+
+<section class="hero">
+<span class="tag">✦ YOUR AI VIDEO STUDIO</span>
+<h1>Imagine It. <span>Generate It.</span></h1>
+<p>Turn your imagination, stories and photos into amazing AI videos.<br>One prompt can create a whole new world.</p>
+</section>
+
+<main class="main" id="create">
+<div class="panel">
+<h2>✦ Create Your Video</h2>
+
+<label class="label">Describe your video or write a story</label>
+<textarea id="prompt" placeholder="Example: A young boy walks through a magical forest. Beautiful cinematic scenes, emotional Hindi dialogue..."></textarea>
+
+<label class="label">Video Duration</label>
+<div class="options" id="durations">
+<button class="option active" data-value="20">20 Seconds</button>
+<button class="option" data-value="30">30 Seconds</button>
+<button class="option" data-value="40">40 Seconds</button>
+</div>
+
+<label class="label">Choose Video Style</label>
+<div class="options" id="styles">
+<button class="option active" data-value="3D Cartoon">🎨 3D Cartoon</button>
+<button class="option" data-value="Realistic Human">🎬 Realistic</button>
+<button class="option" data-value="Anime">🌸 Anime</button>
+</div>
+
+<label class="label">Upload Image (Optional)</label>
+<div class="uploads">
+<div class="upload">
+<strong>📷 Image to Video</strong>
+<p>Choose a photo to animate</p>
+<input type="file" id="imageFile" accept="image/*">
+</div>
+<div class="upload">
+<strong>👤 Face Upload</strong>
+<p>Upload a face photo with permission</p>
+<input type="file" id="faceFile" accept="image/*">
+</div>
+</div>
+
+<label class="label">AI Voice</label>
+<div class="options" id="voices">
+<button class="option active" data-value="Hindi">Hindi</button>
+<button class="option" data-value="English">English</button>
+<button class="option" data-value="Other">Other Languages</button>
+</div>
+
+<label class="check">
+<input type="checkbox" id="consent">
+<span>I confirm that I own the uploaded face or have the person's permission to use it.</span>
+</label>
+
+<button class="generate" onclick="generateVideo()">✦ Generate AI Video</button>
+<div id="status"></div>
+</div>
+</main>
+
+<section class="features" id="features">
+<h2>Powerful AI Creation Tools</h2>
+<div class="cards">
+<div class="card">
+<h3>✍️ Text to Video</h3>
+<p>Write a prompt and turn your imagination into video scenes.</p>
+</div>
+<div class="card">
+<h3>📖 Story to Video</h3>
+<p>Transform a 20, 30 or 40-second story into a video concept.</p>
+</div>
+<div class="card">
+<h3>👤 AI Face Upload</h3>
+<p>Add an authorized real face to your video character.</p>
+</div>
+<div class="card">
+<h3>🖼️ Image to Video</h3>
+<p>Bring your uploaded photos to life with AI animation.</p>
+</div>
+<div class="card">
+<h3>🎙️ AI Voice</h3>
+<p>Plan dialogues with multilingual AI voice options.</p>
+</div>
+<div class="card">
+<h3>🎭 All Styles</h3>
+<p>Create 3D Cartoon, Realistic Human and Anime videos.</p>
+</div>
+</div>
+</section>
+
+<footer>
+© 2026 Aivora Motion AI. All rights reserved.
+</footer>
+
+<script>
+let duration="20";
+let style="3D Cartoon";
+let voice="Hindi";
+
+function selectOption(group,callback){
+document.querySelectorAll("#"+group+" .option").forEach(button=>{
+button.addEventListener("click",()=>{
+document.querySelectorAll("#"+group+" .option").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+callback(button.dataset.value);
+});
+});
+}
+
+selectOption("durations",v=>duration=v);
+selectOption("styles",v=>style=v);
+selectOption("voices",v=>voice=v);
+
+function generateVideo(){
+const prompt=document.getElementById("prompt").value.trim();
+const image=document.getElementById("imageFile").files.length;
+const face=document.getElementById("faceFile").files.length;
+const consent=document.getElementById("consent").checked;
+const status=document.getElementById("status");
+
+status.style.display="block";
+
+if(!prompt&&!image){
+status.innerText="Please write a story or upload an image first.";
+return;
+}
+if(face&&!consent){
+status.innerText="Please confirm permission to use the uploaded face.";
+return;
+}
+
+status.innerText=
+"Your video settings are ready!\\n"+
+"Duration: "+duration+" seconds\\n"+
+"Style: "+style+"\\n"+
+"Voice: "+voice+"\\n\\n"+
+"AI video generation API is not connected yet. Connect a video generation service to create your MP4 video.";
+}
+</script>
+
+</body>
+  </html>
+  
